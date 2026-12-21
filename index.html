@@ -1,1 +1,258 @@
-https://bluebirdtourtravel9991-debug.github.io/baba-tours-travel/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baba Tour's Travel</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #fff;
+  color: #222;
+}
+
+header {
+  padding: 25px 15px;
+  text-align: center;
+  background: #111;
+  color: white;
+}
+
+header h1 {
+  font-size: 27px;
+}
+
+header p {
+  margin-top: 8px;
+  color: #ddd;
+}
+
+.hero {
+  padding: 65px 20px;
+  text-align: center;
+  background: #f4f4f4;
+}
+
+.hero h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #666;
+}
+
+.booking {
+  max-width: 520px;
+  margin: 30px auto;
+  padding: 22px;
+}
+
+.booking h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #111;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 17px;
+  margin-top: 15px;
+}
+
+.rate {
+  background: #f4f4f4;
+  padding: 30px;
+  text-align: center;
+}
+
+.rate h1 {
+  margin: 15px;
+  font-size: 35px;
+}
+
+footer {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+@media(max-width: 600px) {
+  .booking {
+    margin: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Baba Tour's Travel</h1>
+  <p>Your Journey, Our Responsibility</p>
+</header>
+
+<section class="hero">
+  <h2>Travel With Comfort</h2>
+  <p>Book Your Ride With Us</p>
+</section>
+
+<section class="booking">
+
+<h2>Book Your Ride</h2>
+
+<form id="bookingForm">
+
+<input id="name" type="text"
+placeholder="Your Name" required>
+
+<input id="phone" type="tel"
+placeholder="Your Mobile Number"
+pattern="[0-9]{10}" maxlength="10" required>
+
+<select id="car" required>
+<option value="">Select Your Car</option>
+<option>Swift Dzire</option>
+<option>Maruti Ertiga</option>
+<option>Maruti XL6</option>
+<option>Mahindra Scorpio</option>
+<option>Scorpio N</option>
+<option>Toyota Innova</option>
+<option>Innova Crysta</option>
+<option>Other Vehicle</option>
+</select>
+
+<input id="pickup" type="text"
+placeholder="Pickup Location" required>
+
+<input id="destination" type="text"
+placeholder="Destination" required>
+
+<label>Journey Date</label>
+<input id="date" type="date" required>
+
+<label>Journey Time</label>
+<input id="time" type="time" required>
+
+<input id="distance" type="number"
+placeholder="Distance in KM"
+min="1" required>
+
+<button type="submit">
+Book Now on WhatsApp
+</button>
+
+</form>
+</section>
+
+<section class="rate">
+<h2>Our Starting Rate</h2>
+<h1>₹10 / KM</h1>
+<p>Affordable and Comfortable Journey</p>
+</section>
+
+<footer>
+<h3>Baba Tour's Travel</h3>
+<p>Thank You For Choosing Us!</p>
+</footer>
+
+<script>
+
+const form = document.getElementById("bookingForm");
+
+const today = new Date();
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+document.getElementById("date").min = localToday;
+
+form.addEventListener("submit", function(e) {
+
+e.preventDefault();
+
+const name = document.getElementById("name").value.trim();
+const phone = document.getElementById("phone").value.trim();
+const car = document.getElementById("car").value;
+const pickup = document.getElementById("pickup").value.trim();
+const destination = document.getElementById("destination").value.trim();
+const date = document.getElementById("date").value;
+const time = document.getElementById("time").value;
+const distance = Number(document.getElementById("distance").value);
+
+if (!/^[0-9]{10}$/.test(phone)) {
+alert("Enter a valid 10 digit mobile number");
+return;
+}
+
+if (distance <= 0 || !Number.isFinite(distance)) {
+alert("Enter a valid distance");
+return;
+}
+
+// Replace this with your WhatsApp number
+// Example: 919876543210
+const whatsappNumber = "919XXXXXXXXX";
+
+const fare = distance * 10;
+
+const message =
+`BABA TOUR'S TRAVEL - NEW BOOKING
+
+Name: ${name}
+Mobile: ${phone}
+Car: ${car}
+Pickup: ${pickup}
+Destination: ${destination}
+Date: ${date}
+Time: ${time}
+Distance: ${distance} KM
+Estimated Fare: Rs. ${fare}
+
+Please confirm my booking.`;
+
+if (whatsappNumber.includes("X")) {
+alert("Please add your WhatsApp number in the code first.");
+return;
+}
+
+const url = "https://wa.me/" + whatsappNumber +
+"?text=" + encodeURIComponent(message);
+
+window.open(url, "_blank");
+
+});
+
+</script>
+
+</body>
+</html>
+
+HTML
